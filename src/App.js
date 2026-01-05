@@ -1,23 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import AVLTree from "./dsa/AVLTree";
+import TreeView from "./components/AVLTreeVisualizer";
+import RotationInfo from "./components/RotationInfo";
+import "./App.css";
+
+const tree = new AVLTree();
 
 function App() {
+  const [value, setValue] = useState("");
+  const [root, setRoot] = useState(null);
+  const [rotationType, setRotationType] = useState("");
+
+  const handleInsert = () => {
+    if (value === "") return;
+
+    setRoot((prevRoot) =>
+      tree.insert(prevRoot, Number(value), setRotationType)
+    );
+
+    setValue("");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="avl-container">
+      <h2>AVL Tree Visualizer</h2>
+
+      <input
+        type="number"
+        value={value}
+        placeholder="Enter value"
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <button onClick={handleInsert}>Insert</button>
+
+      <RotationInfo type={rotationType} />
+
+      <div className="tree">
+        <TreeView node={root} />
+      </div>
     </div>
   );
 }
